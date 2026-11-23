@@ -6,4 +6,5 @@
   omp      = @('00-identity','10-commit-style','20-principles','30-gatekeeper','50-rtk','60-github-billing','70-shared-memory')
   hermes   = @('00-identity','10-commit-style','20-principles','30-gatekeeper','50-rtk','60-github-billing','70-shared-memory')
   agy      = @('00-identity','10-commit-style','20-principles','30-gatekeeper','50-rtk','60-github-billing','70-shared-memory')
+  codex    = @('00-identity','10-commit-style','20-principles','30-gatekeeper','50-rtk','60-github-billing')
 }

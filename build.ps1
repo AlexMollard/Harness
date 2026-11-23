@@ -5,13 +5,15 @@
   Claude Code and omp resolve `@~/path` imports natively (verified), so they get
   a thin stub that imports core/ directly - no generated copy to drift.
 
-  Hermes and Antigravity receive generated, inlined rules. verify.ps1 detects
-  drift. Antigravity also gets a CLI skill junction and a global billing hook.
+  Hermes and Antigravity read generated, inlined rules. Codex receives the
+  shared rules in a managed section of its effective global instructions,
+  preserving instructions outside that section. verify.ps1 detects drift.
+  Antigravity also gets a CLI skill junction and a global billing hook.
 #>
 [CmdletBinding()]
 param(
   [switch]$WhatIf,
-  [ValidateSet('claude', 'omp', 'hermes', 'agy')]
+  [ValidateSet('claude', 'omp', 'hermes', 'codex', 'agy')]
   [string[]]$Only
 )
 
@@ -59,6 +61,37 @@ function Get-Stub {
 function Get-HermesSoulPath {
   $hermesHome = if ($env:HERMES_HOME) { $env:HERMES_HOME } else { Join-Path $env:LOCALAPPDATA 'hermes' }
   Join-Path $hermesHome 'SOUL.md'
+}
+
+function Get-CodexInstructionsPath {
+  $codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $Home_ '.codex' }
+  $override = Join-Path $codexDir 'AGENTS.override.md'
+  if ((Test-Path -LiteralPath $override -PathType Leaf) -and
+      -not [string]::IsNullOrWhiteSpace((Get-Content -Raw -LiteralPath $override))) { return $override }
+  Join-Path $codexDir 'AGENTS.md'
+}
+
+function Write-CodexInstructions {
+  $path = Get-CodexInstructionsPath
+  $old = if (Test-Path -LiteralPath $path) { Get-Content -Raw -LiteralPath $path } else { '' }
+  $start = '<!-- agent-core:codex:start -->'
+  $end = '<!-- agent-core:codex:end -->'
+  $pattern = '(?s)' + [regex]::Escape($start) + '.*?' + [regex]::Escape($end)
+  $starts = [regex]::Matches($old, [regex]::Escape($start)).Count
+  $ends = [regex]::Matches($old, [regex]::Escape($end)).Count
+  if ($starts -gt 1 -or $ends -gt 1 -or $starts -ne $ends -or
+      ($starts -eq 1 -and -not [regex]::IsMatch($old, $pattern))) {
+    throw "Malformed agent-core Codex markers in $path; refusing to overwrite user instructions."
+  }
+  $body = Expand-Imports (Get-Stub 'codex')
+  $block = "$start`n$body`n$end"
+  $text = if ($starts) { [regex]::Replace($old, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $block }) }
+          elseif ($old) { $old.TrimEnd("`r", "`n") + "`n`n" + $block + "`n" }
+          else { $block + "`n" }
+  if (-not $WhatIf -and (Test-Path -LiteralPath $path) -and -not (Test-Path -LiteralPath "$path.pre-install")) {
+    Copy-Item -LiteralPath $path -Destination "$path.pre-install"
+  }
+  Write-Target $path $text
 }
 
 # Inline `@~/path` lines recursively (70-shared-memory is itself an import).
@@ -128,6 +161,11 @@ if ('agy' -in $targets) {
     New-Item -ItemType Junction -Path $skillsPath -Target $pool | Out-Null
     Write-Host "  + $skillsPath -> $pool" -ForegroundColor Green
   }
+}
+
+if ('codex' -in $targets) {
+  Write-Host "codex   -> inlined managed instructions"
+  Write-CodexInstructions
 }
 
 
