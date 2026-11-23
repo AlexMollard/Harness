@@ -2,10 +2,10 @@
 
 # Harness
 
-**One agent configuration. Two harnesses. Any machine.**
+**One agent configuration. Four harnesses.**
 
 Shared rules, skills, commands, hooks and settings for
-[Claude Code](https://claude.com/claude-code), omp and Hermes — version-controlled,
+[Claude Code](https://claude.com/claude-code), omp, Hermes and [Google Antigravity CLI](https://antigravity.google/docs/customization-discovery/?tab=cli) — version-controlled,
 verifiable, and installable in one step.
 
 ![PowerShell 7+](https://img.shields.io/badge/PowerShell-7%2B-5391FE?logo=powershell&logoColor=white)
@@ -84,7 +84,7 @@ safe; every step is idempotent.
 
 | | |
 |---|---|
-| 📜 **Instructions** | 7 core entries, read by both harnesses |
+| 📜 **Instructions** | 7 core entries, with composition per harness |
 | 🧠 **Skills** | 8 always indexed, 108 on demand |
 | ⌨️ **Commands** | 3 slash commands, shared |
 | 🪝 **Hooks** | Billing and line-ending guards; optional Axiom hooks are installed separately |
@@ -107,7 +107,7 @@ _restore/        every file verbatim as it was before unification
 
 ## The instruction set
 
-Loaded into every session on both harnesses, except the optional Axiom import.
+Loaded in every harness, with optional Axiom wiring per harness.
 
 | File | Lines | Governs |
 |---|--:|---|
@@ -120,14 +120,14 @@ Loaded into every session on both harnesses, except the optional Axiom import.
 | `70-shared-memory.md` | 1 | Imports Axiom's contract when its standalone instructions exist |
 
 How small to build is not here: the [Ponytail](https://github.com/DietrichGebert/ponytail)
-plugin, installed in both harnesses, owns that.
+plugin, installed in Claude Code and omp, owns that.
 
 **How each harness reads it** — Claude Code via `@~/agent-core/...` in
 `~/.claude/CLAUDE.md`, omp via the same stub in `~/.omp/agent/AGENTS.md`. Both resolve
 `@` imports natively, so **nothing is generated** and no copy can drift. Edit a file in
 `core/` and it takes effect at the next session start.
 
-Hermes is the exception: it has no import syntax and reads `SOUL.md` only from
+Hermes has no import syntax and reads `SOUL.md` only from
 `%LOCALAPPDATA%\hermes`, so `build.ps1` writes that one file with every `@~/` line
 inlined, and `verify.ps1` fails when it drifts. Rerun `build.ps1` after editing `core/`.
 Its settings live in `configs/hermes/settings.yaml` (applied with `hermes config set`;
@@ -136,6 +136,25 @@ Hermes keeps its own generated `config.yaml`). They flow repo → machine only:
 `configs/hermes/hooks/claude-hooks-bridge.mjs`. Hermes re-asks for consent when that
 script changes: run `hermes hooks doctor`, and if it reports drift, `hermes hooks revoke`
 and `hermes --accept-hooks` once.
+
+### Google Antigravity CLI
+
+Install and sign in to [Antigravity CLI](https://antigravity.google/docs/cli/), then
+run `.\build.ps1 -Only agy` and `.\verify.ps1 -Only agy` from this checkout.
+The normal installer also configures Antigravity when `agy` is on PATH. Rerun the
+build when shared rules change.
+
+The build inlines the rules into `~/.gemini/config/AGENTS.md`, adds the named
+billing hook to `~/.gemini/config/hooks.json`, and junctions
+`~/.gemini/antigravity-cli/skills` to `skills/global`. Google uses the same global
+rules and hooks in its desktop app; the skill junction is CLI-only. The build
+refuses to replace unrelated rules or an existing skills directory. Existing
+plugins, MCP, permissions, model and sign-in settings stay untouched.
+
+The hook reuses Claude's billing gate through Git Bash and Python. For allowed
+workflow changes, use a full-file write; the hook denies partial workflow edits.
+Axiom is optional and uses `axiom-memory` from the terminal. Claude/omp plugins,
+legacy slash commands, and the RTK/CRLF hooks are not ported to `agy`.
 
 ### Optional Axiom integration
 

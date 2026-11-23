@@ -12,7 +12,7 @@
 [CmdletBinding()]
 param(
   [switch]$Static,
-  [ValidateSet('claude', 'omp', 'hermes')]
+  [ValidateSet('claude', 'omp', 'hermes', 'agy')]
   [string[]]$Only
 )
 
@@ -82,6 +82,7 @@ function Test-Live {
 }
 
 $targets = if ($Only) { $Only } else { @('claude', 'omp', 'hermes') }
+if (-not $Only -and (Get-Command agy -EA SilentlyContinue)) { $targets += 'agy' }
 $hermesSoul = Join-Path $(if ($env:HERMES_HOME) { $env:HERMES_HOME } else { Join-Path "$env:LOCALAPPDATA" 'hermes' }) 'SOUL.md'
 Write-Host "agent-core verify" -ForegroundColor Cyan
 
@@ -93,6 +94,15 @@ if ('hermes'   -in $targets) {
   # SOUL.md is the one generated copy, so check it against a fresh build.
   elseif (-not ((& (Join-Path $Root 'build.ps1') -WhatIf -Only hermes 6>&1 | Out-String) -match '\(unchanged\)')) {
     Write-Host "  FAIL hermes   - SOUL.md drifted from agent-core; run build.ps1" -ForegroundColor Red; $fail++
+  }
+}
+if ('agy' -in $targets) {
+  $preview = & (Join-Path $Root 'build.ps1') -WhatIf -Only agy 6>&1
+  if (@($preview -match '\(unchanged\)').Count -eq 3) {
+    Write-Host "  ok   agy rules, hook registration and skills junction" -ForegroundColor Green
+  } else {
+    Write-Host "  FAIL agy wiring drifted; run build.ps1 -Only agy" -ForegroundColor Red
+    $fail++
   }
 }
 
@@ -150,6 +160,27 @@ try {
       else { Write-Host "  FAIL hermes hooks need re-approval: hermes hooks doctor" -ForegroundColor Red; $fail++ }
     }
   }
+  if ('agy' -in $targets) {
+    $bridge = Join-Path $Root 'configs/agy/billing-hook.mjs'
+    $workflow = "$fix/.github/workflows/ci.yml"
+    $cases = @(
+      @{ Name = 'ordinary git'; Decision = 'allow'; Tool = 'run_command'; Args = @{ CommandLine = 'git status' } }
+      @{ Name = 'Git LFS'; Decision = 'deny'; Tool = 'run_command'; Args = @{ CommandLine = ('git' + ' lfs version') } }
+      @{ Name = 'automatic workflow'; Decision = 'deny'; Tool = 'write_to_file'; Args = @{ TargetFile = $workflow; CodeContent = "on: push`njobs: {}" } }
+      @{ Name = 'manual workflow'; Decision = 'allow'; Tool = 'write_to_file'; Args = @{ TargetFile = $workflow; CodeContent = "on: workflow_dispatch`njobs: {}" } }
+      @{ Name = 'partial workflow edit'; Decision = 'deny'; Tool = 'replace_file_content'; Args = @{ TargetFile = $workflow } }
+    )
+    foreach ($case in $cases) {
+      $payload = @{ toolCall = @{ name = $case.Tool; args = $case.Args } } | ConvertTo-Json -Compress -Depth 5
+      $actual = $payload | node $bridge | ConvertFrom-Json
+      if ($actual.decision -eq $case.Decision -and $actual.reason -notlike 'Cannot verify this action:*') {
+        Write-Host "  ok   agy $($case.Name) -> $($actual.decision)" -ForegroundColor Green
+      } else {
+        Write-Host "  FAIL agy $($case.Name) - expected $($case.Decision), got $($actual.decision): $($actual.reason)" -ForegroundColor Red
+        $fail++
+      }
+    }
+  }
 }
 finally { Remove-Item $fix -Recurse -Force -EA SilentlyContinue }
 
@@ -158,6 +189,7 @@ if (-not $Static) {
   if ('claude' -in $targets) { if (-not (Test-Live 'claude  ' { claude -p --model haiku $Probe })) { $fail++ } }
   if ('omp'    -in $targets) { if (-not (Test-Live 'omp     ' { omp -p $Probe })) { $fail++ } }
   if ('hermes' -in $targets) { if (-not (Test-Live 'hermes  ' { hermes -z $Probe })) { $fail++ } }
+  if ('agy'    -in $targets) { if (-not (Test-Live 'agy     ' { agy --print-timeout 45s -p $Probe })) { $fail++ } }
 }
 
 if ($fail) { Write-Host "$fail check(s) failed" -ForegroundColor Red; exit 1 }
