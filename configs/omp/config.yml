@@ -14,7 +14,8 @@ modelRoles:
   advisor: github-copilot/claude-opus-5.5:medium
   vision: github-copilot/gpt-6.2-sol:medium
   smol: github-copilot/mai-code-2-flash:low
-  web: github-copilot/mai-code-2-flash:low
+  # web picks the search engine (web/<engine>), not a chat model
+  web: web/exa
   tiny: gpustack/qwen3.8-flash-next:low
   commit: gpustack/qwen3.8-flash-next:low
   memory: gpustack/qwen3.8-flash-next:low
@@ -98,7 +99,7 @@ retry:
     smol:
       - gpustack/qwen3.8-flash-next:low
     web:
-      - gpustack/qwen3.8-flash-next:low
+      - web/duckduckgo
     tiny:
       - github-copilot/mai-code-2-flash:low
     commit:
