@@ -1,18 +1,24 @@
+# Picks 2026-12-04 by quality per dollar (Artificial Analysis cost/task, Terminal-Bench 4.1,
+# WebDev Arena). Copilot bills tokens, so verbose models cost more than their price suggests.
+# MAI Code 2 / 2 Flash (Copilot-only, promo price to 2027-05-17) take the high-volume agentic
+# roles; their scores are mostly Microsoft-reported, so default stays on independently
+# benchmarked gpt-6.2-sol until MAI shows up on Artificial Analysis / tbench.ai.
+# Side jobs run on the free local Qwen (GPUStack); memory stays on-prem that way too.
 modelRoles:
-  plan: anthropic/claude-opus-5-5:high
-  task: openai-codex/gpt-6.1-sol:medium
-  commit: openai-codex/gpt-6-luna:low
-  advisor: openai-codex/gpt-5.6-sol:medium
-  tiny: openai-codex/gpt-6-luna:low
-  default: anthropic/claude-opus-5-5:high
-  smol: openai-codex/gpt-6-luna:low
-  slow: anthropic/claude-opus-5-5:high
-  vision: anthropic/claude-sonnet-5-5:medium
-  SeriousBuisness: anthropic/claude-opus-5-5:max
-  web: web/exa
-  designer: anthropic/claude-sonnet-5-5:medium
-  memory: openai-codex/gpt-6-luna:low
-  judge: openai-codex/gpt-6-luna:low
+  default: github-copilot/gpt-6.2-sol:medium
+  task: github-copilot/mai-code-2:medium
+  plan: github-copilot/gpt-6.2-astra:high
+  slow: github-copilot/gpt-6.2-astra:high
+  SeriousBuisness: github-copilot/gpt-6.2-astra:max
+  designer: github-copilot/claude-opus-5.5:medium
+  advisor: github-copilot/claude-opus-5.5:medium
+  vision: github-copilot/gpt-6.2-sol:medium
+  smol: github-copilot/mai-code-2-flash:low
+  web: github-copilot/mai-code-2-flash:low
+  tiny: gpustack/qwen3.8-flash-next:low
+  commit: gpustack/qwen3.8-flash-next:low
+  memory: gpustack/qwen3.8-flash-next:low
+  judge: gpustack/qwen3.8-flash-next:low
 disabledExtensions:
   - extension-module:jev-router
 symbolPreset: nerd
@@ -21,7 +27,16 @@ composer:
 theme:
   dark: dark-gruvbox
 setupVersion: 3
-enabledModels: []
+enabledModels:
+  - github-copilot/*
+  - gpustack/*
+disabledProviders:
+  - anthropic
+  - google
+  - openai-codex
+  - opencode-zen
+  - openrouter
+  - zai
 skills:
   enableClaudeUser: true
 commands:
@@ -62,34 +77,36 @@ defaultThinkingLevel: auto
 compaction:
   thresholdTokens: 500000
 retry:
+  # Local-Qwen roles fall back to cheap Copilot models if GPUStack is down.
   fallbackChains:
-    web:
-      - web/duckduckgo
     default:
-      - openai-codex/gpt-5.6-sol:medium
-      - openai-codex/gpt-6-sol:medium
-    plan:
-      - openai-codex/gpt-5.6-sol:high
-    slow:
-      - openai-codex/gpt-5.6-sol:high
+      - github-copilot/mai-code-2:medium
     task:
-      - openai-codex/gpt-6-sol:medium
-      - anthropic/claude-sonnet-5-5:medium
+      - github-copilot/gpt-6.2-sol:medium
+    plan:
+      - github-copilot/gpt-6.2-sol:high
+    slow:
+      - github-copilot/gpt-6.2-sol:high
+    SeriousBuisness:
+      - github-copilot/claude-fable-5.2:high
     designer:
-      - openai-codex/gpt-5.6-sol:medium
-    vision:
-      - openai-codex/gpt-5.6-sol:medium
+      - github-copilot/gpt-6.2-sol:medium
     advisor:
-      - openai-codex/gpt-6-sol:medium
+      - github-copilot/gpt-6.2-astra:medium
+    vision:
+      - gpustack/qwen3.8-flash-next:low
     smol:
-      - openai-codex/gpt-6-sol:low
+      - gpustack/qwen3.8-flash-next:low
+    web:
+      - gpustack/qwen3.8-flash-next:low
     tiny:
-      - openai-codex/gpt-6-sol:low
-    memory:
-      - openai-codex/gpt-6-sol:low
+      - github-copilot/mai-code-2-flash:low
     commit:
-      - openai-codex/gpt-6-sol:low
+      - github-copilot/mai-code-2-flash:low
+    memory:
+      - github-copilot/mai-code-2-flash:low
     judge:
-      - openai-codex/gpt-6-sol:low
+      - github-copilot/mai-code-2-flash:low
 update:
   auto: true
+hideThinkingBlock: false
