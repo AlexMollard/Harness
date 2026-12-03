@@ -1,11 +1,11 @@
 # Picks 2026-12-04 by quality per dollar (Artificial Analysis cost/task, Terminal-Bench 4.1,
 # WebDev Arena). Copilot bills tokens, so verbose models cost more than their price suggests.
 # MAI Code 2 / 2 Flash (Copilot-only, promo price to 2027-05-17) take the high-volume agentic
-# roles; their scores are mostly Microsoft-reported, so default stays on independently
-# benchmarked gpt-6.2-sol until MAI shows up on Artificial Analysis / tbench.ai.
+# roles and default: ~1/4 of gpt-6.2-sol's token price at comparable scores (mostly
+# Microsoft-reported; output length per task not yet measured independently).
 # Side jobs run on the free local Qwen (GPUStack); memory stays on-prem that way too.
 modelRoles:
-  default: github-copilot/gpt-6.2-sol:medium
+  default: github-copilot/mai-code-2:medium
   task: github-copilot/mai-code-2:medium
   plan: github-copilot/gpt-6.2-astra:high
   slow: github-copilot/gpt-6.2-astra:high
@@ -80,7 +80,7 @@ retry:
   # Local-Qwen roles fall back to cheap Copilot models if GPUStack is down.
   fallbackChains:
     default:
-      - github-copilot/mai-code-2:medium
+      - github-copilot/gpt-6.2-sol:medium
     task:
       - github-copilot/gpt-6.2-sol:medium
     plan:
