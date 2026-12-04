@@ -7,11 +7,12 @@
 modelRoles:
   default: github-copilot/mai-code-2:medium
   task: github-copilot/mai-code-2:medium
-  plan: github-copilot/gpt-6.2-astra:high
-  slow: github-copilot/gpt-6.2-astra:high
-  SeriousBuisness: github-copilot/gpt-6.2-astra:max
-  designer: github-copilot/claude-opus-5.5:medium
-  advisor: github-copilot/claude-opus-5.5:medium
+  # Heavy roles run on the Anthropic subscription login, not metered Copilot tokens
+  plan: anthropic/claude-opus-5-5:high
+  slow: anthropic/claude-opus-5-5:high
+  SeriousBuisness: anthropic/claude-fable-5-2:high
+  designer: anthropic/claude-opus-5-5:medium
+  advisor: anthropic/claude-opus-5-5:medium
   vision: github-copilot/gpt-6.2-sol:medium
   smol: github-copilot/mai-code-2-flash:low
   # web picks the search engine (web/<engine>), not a chat model
@@ -31,8 +32,8 @@ setupVersion: 3
 enabledModels:
   - github-copilot/*
   - gpustack/*
+  - anthropic/*
 disabledProviders:
-  - anthropic
   - google
   - openai-codex
   - opencode-zen
@@ -84,16 +85,17 @@ retry:
       - github-copilot/gpt-6.2-sol:medium
     task:
       - github-copilot/gpt-6.2-sol:medium
+    # Anthropic roles fall back to Copilot when the subscription hits its usage limit
     plan:
-      - github-copilot/gpt-6.2-sol:high
+      - github-copilot/gpt-6.2-astra:high
     slow:
-      - github-copilot/gpt-6.2-sol:high
+      - github-copilot/gpt-6.2-astra:high
     SeriousBuisness:
-      - github-copilot/claude-fable-5.2:high
+      - github-copilot/gpt-6.2-astra:max
     designer:
-      - github-copilot/gpt-6.2-sol:medium
+      - github-copilot/claude-opus-5.5:medium
     advisor:
-      - github-copilot/gpt-6.2-astra:medium
+      - github-copilot/claude-opus-5.5:medium
     vision:
       - gpustack/qwen3.8-flash-next:low
     smol:
