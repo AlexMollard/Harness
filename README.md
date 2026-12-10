@@ -309,6 +309,11 @@ context never resets and every turn re-sends more. Measured across 443 sessions,
 sessions carried 83% of all input tokens.** Capping at 500k models out at roughly **46%
 fewer input tokens**. omp gets the same via `compaction.thresholdTokens`.
 
+`CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` turns the advisor off. Each advisor call re-reads the
+whole conversation uncached, and subagents inherit it with no per-agent switch: over 30
+days it was about 10% of list spend, mostly inside subagents. `tools/token-usage.mjs`
+reports it on its own rows.
+
 ---
 
 ## Secrets

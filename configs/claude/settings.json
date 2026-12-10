@@ -16,6 +16,7 @@
   },
   "env": {
     "PONYTAIL_MAP": "0",
+    "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1",
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
     "PLANNOTATOR_SHARE": "disabled",
     "PLANNOTATOR_AI": "disabled",
