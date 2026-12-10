@@ -54,14 +54,19 @@ After a non-trivial procedure worth repeating, capture it as a parameterised ski
 (the `skillify` skill) registered where agents find it. Extend an existing skill
 before adding a near-duplicate; keep the index DRY and MECE (`check-resolvable`).
 
-## Delegate by Default, Match Model to Effort
+## Delegate Read-Heavy Work, Match Model to Effort
 
-Main context is the scarce resource; this is standing authorisation to use subagents.
-- Sweeping many files, multi-step research, or a self-contained implementation:
-  delegate, and keep the conclusion rather than the file dumps.
+Every subagent starts a fresh prompt and re-reads what it needs, so delegating
+usually raises total spend. It pays when the reading is large and the output is
+thrown away. This is standing authorisation to use subagents for that:
+- Sweeping many files, multi-step research, broad searches: delegate, and keep
+  the conclusion rather than the file dumps.
+- Implementation and review: do it yourself, since you already hold the context.
+  Delegate one only when it is large, self-contained and runs in parallel with
+  other work.
 - Independent pieces: dispatch them in one message so they run concurrently.
 - Do it yourself when you know the file and symbol, it's a single-fact lookup, or
-  the edit is smaller than the brief. Never re-run a search you delegated.
+  the brief would be longer than the work. Never re-run a search you delegated.
 
 Pick the cheapest rung that holds and escalate on evidence, not nerves. Never
 downgrade correctness, security or data-safety work for cost.
