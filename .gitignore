@@ -4,3 +4,7 @@ skills/global/.system/
 # ~/.claude/skills is a junction INTO this pool, so the desktop app's per-session
 # skill sync lands here. Session/workspace UUIDs, not config - never commit them.
 skills/global/synced/
+
+# Local research output and usage baselines; machine-specific, not config.
+reports/
+research_notes/
