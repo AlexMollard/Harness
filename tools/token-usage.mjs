@@ -97,7 +97,7 @@ async function main() {
   const sinceMs = Date.now() - o.days * 864e5;
   const root = path.join(os.homedir(), '.claude', 'projects');
   const seen = new Set();
-  const byPeriod = new Map(), byModel = new Map(), byKind = new Map(), byEffort = new Map(), total = new Map();
+  const byPeriod = new Map(), byModel = new Map(), byKind = new Map(), byEffort = new Map(), byAgent = new Map(), total = new Map();
   const sessions = new Set(), agents = new Set();
   for (const file of jsonlFiles(root, sinceMs)) {
     if (o.project && !file.toLowerCase().includes(o.project.toLowerCase())) continue;
@@ -129,6 +129,7 @@ async function main() {
       const kind = r.isSidechain || file.includes(`${path.sep}subagents${path.sep}`) ? 'subagent' : 'main';
       add(byKind, kind, u, c);
       add(byKind, `${kind} · ${m.model}`, u, c);
+      if (kind === 'subagent') add(byAgent, `${typeof r.attributionAgent === 'string' ? r.attributionAgent : 'unknown'} · ${m.model}`, u, c);
       add(byEffort, String(r.effort ?? 'unset'), u, c);
     }
   }
@@ -137,6 +138,7 @@ async function main() {
   table('Total', total);
   table('By model', byModel);
   table('Main conversation vs subagents', byKind);
+  table('Subagents by agent type', byAgent);
   table('By effort', byEffort);
   table(`By ${o.by}`, byPeriod, true);
 }

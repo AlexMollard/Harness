@@ -46,11 +46,15 @@ $GlobalSkills = @{
 $CmdPool = Join-Path $Root 'commands'
 $CmdSources = @("$HOME/.claude/commands")
 
+# Claude Code subagent definitions, pooled and linked the same way.
+$AgentPool = Join-Path $Root 'agents'
+
 # Every dir that becomes a junction, flattened so skills and commands can share
 # one loop without colliding on harness name.
 $Links = @(
   [pscustomobject]@{ Label = 'claude skills'; Path = "$HOME/.claude/skills"; Pool = $Pool }
   [pscustomobject]@{ Label = 'claude commands'; Path = "$HOME/.claude/commands"; Pool = $CmdPool }
+  [pscustomobject]@{ Label = 'claude agents'; Path = "$HOME/.claude/agents"; Pool = $AgentPool }
 )
 
 Write-Host "agent-core skills sync" -ForegroundColor Cyan
@@ -101,15 +105,17 @@ foreach ($kv in $GlobalSkills.GetEnumerator()) {
 
 # 1b. pool slash commands: union of what each harness had. Commands are small and
 #     few, so unlike skills they are all indexed everywhere - no tiering needed.
-if (-not $WhatIf) { New-Item -ItemType Directory -Force -Path $CmdPool | Out-Null }
-foreach ($src in $CmdSources) {
-  if (-not (Test-Path $src)) { continue }
-  foreach ($f in Get-ChildItem $src -Filter *.md -File) {
-    $dst = Join-Path $CmdPool $f.Name
-    if (Test-Path $dst) { continue }
-    if ($WhatIf) { Write-Host "  would pool command $($f.Name)" -ForegroundColor Yellow; continue }
-    Copy-Item $f.FullName $dst
-    Write-Host "  pooled command $($f.BaseName)" -ForegroundColor Green
+foreach ($p in @(@{ Pool = $CmdPool; Src = $CmdSources; Kind = 'command' }, @{ Pool = $AgentPool; Src = @("$HOME/.claude/agents"); Kind = 'agent' })) {
+  if (-not $WhatIf) { New-Item -ItemType Directory -Force -Path $p.Pool | Out-Null }
+  foreach ($src in $p.Src) {
+    if (-not (Test-Path $src)) { continue }
+    foreach ($f in Get-ChildItem $src -Filter *.md -File) {
+      $dst = Join-Path $p.Pool $f.Name
+      if (Test-Path $dst) { continue }
+      if ($WhatIf) { Write-Host "  would pool $($p.Kind) $($f.Name)" -ForegroundColor Yellow; continue }
+      Copy-Item $f.FullName $dst
+      Write-Host "  pooled $($p.Kind) $($f.BaseName)" -ForegroundColor Green
+    }
   }
 }
 

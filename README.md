@@ -97,6 +97,7 @@ core/            the rules — harness-neutral, edit these
 adapters/        per-harness dialect only
 manifest.psd1    which core files each harness loads
 commands/        pooled slash commands, junctioned into each harness
+agents/          Claude Code subagent definitions, junctioned to ~/.claude/agents
 skills/
   global/        always-indexed skills
   managed/       108 omp autolearn skills
@@ -379,7 +380,7 @@ and [skills](https://developers.openai.com/codex/skills).
 | `install.ps1` | Repo → machine, seven gates |
 | `export-config.ps1` | Machine → repo, secrets redacted |
 | `build.ps1` | Write the instruction import stubs |
-| `sync-skills.ps1` | Pool and junction skills + commands |
+| `sync-skills.ps1` | Pool and junction skills, commands and Claude subagents |
 | `verify.ps1` | Prove it all still works |
 
 <details>
