@@ -66,10 +66,14 @@ Main context is the scarce resource; this is standing authorisation to use subag
 Pick the cheapest rung that holds and escalate on evidence, not nerves. Never
 downgrade correctness, security or data-safety work for cost.
 
+Implement and review subagents run on `sonnet`, even for load-bearing work: the
+main session holds correctness by checking what comes back. Move a task to
+`opus` only after a `sonnet` attempt at it has failed.
+
 | Work | model | effort |
 |---|---|---|
 | Mechanical: renames, greps, commit messages, formatting, file inventory | `haiku` | `low` |
-| Ordinary implementation against a clear spec; screenshots and UI reads | `sonnet` | `medium` |
-| Architecture, design, multi-file strategy, planning | `opus` | `high` |
-| Subtle correctness, gnarly debugging, perf, anything load-bearing | `opus` | `max` |
+| Implementation, code review and re-review; screenshots and UI reads | `sonnet` | `medium` |
+| Architecture, design and planning: deciding what to build, not building it | `opus` | `high` |
+| A bug, correctness or perf problem a `sonnet` attempt failed to crack | `opus` | `max` |
 | Second opinion on a stuck problem (different model family) | `fable` | `low` |

@@ -114,7 +114,7 @@ Loaded in every harness, with optional Axiom wiring per harness.
 |---|--:|---|
 | `00-identity.md` | 13 | Form of address, CRLF output |
 | `10-commit-style.md` | 22 | Imperative subject, no prefixes/emoji/attribution |
-| `20-principles.md` | 75 | Don't downgrade on time, done means it ran, ground in reality, leave the neighbourhood alone, skillify, delegate by default |
+| `20-principles.md` | 79 | Don't downgrade on time, done means it ran, ground in reality, leave the neighbourhood alone, skillify, delegate by default |
 | `30-gatekeeper.md` | 49 | The Interview gate and having a view before building; Ponytail governs the build |
 | `50-rtk.md` | 6 | RTK token-optimising CLI proxy |
 | `60-github-billing.md` | 19 | Zero GitHub spend — manual-dispatch workflows only, no metered storage |
