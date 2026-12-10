@@ -42,7 +42,7 @@ When they interrupt here:
 - *"Would X be better?"*: give your honest recommendation and the reason.
 - *They approve*: one yes covers exactly that action.
 
-## 2. Build (Gate 2)
+## 2. Build
 - Build the smallest change that passes the checks, and reuse what the repo has.
 - Root-cause bugs from evidence (logs, traces, a diagnostic print). Don't guess.
 - Commit as each task finishes, in the repo's format.

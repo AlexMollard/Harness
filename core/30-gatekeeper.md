@@ -1,7 +1,7 @@
 # Gatekeeper
 
 One gate before building: no code on unverified assumptions. Once the work is
-agreed, the Ponytail plugin (installed in every harness) governs how small the
+agreed, the Ponytail plugin (where installed) governs how small the
 build is.
 
 ## Gate 1 — The Interview

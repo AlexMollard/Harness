@@ -86,7 +86,7 @@ safe; every step is idempotent.
 | | |
 |---|---|
 | 📜 **Instructions** | 7 core entries, with composition per harness |
-| 🧠 **Skills** | 8 always indexed, 108 on demand |
+| 🧠 **Skills** | 7 always indexed, 108 on demand |
 | ⌨️ **Commands** | 3 slash commands, shared |
 | 🪝 **Hooks** | Billing and line-ending guards; optional Axiom hooks are installed separately |
 | ⚙️ **Machine config** | Claude Code settings + hooks, omp config/models (roles belong to omp-maestro) |
@@ -113,7 +113,7 @@ Loaded in every harness, with optional Axiom wiring per harness.
 | File | Lines | Governs |
 |---|--:|---|
 | `00-identity.md` | 13 | Form of address, CRLF output |
-| `10-commit-style.md` | 17 | Imperative subject, no prefixes/emoji/attribution |
+| `10-commit-style.md` | 22 | Imperative subject, no prefixes/emoji/attribution |
 | `20-principles.md` | 75 | Don't downgrade on time, done means it ran, ground in reality, leave the neighbourhood alone, skillify, delegate by default |
 | `30-gatekeeper.md` | 49 | The Interview gate and having a view before building; Ponytail governs the build |
 | `50-rtk.md` | 6 | RTK token-optimising CLI proxy |
@@ -235,7 +235,7 @@ A blocking hook that cries wolf is one you learn to disable.
 ## Skills
 
 <details>
-<summary><b>Always indexed (8)</b> — junctioned into both harnesses</summary>
+<summary><b>Always indexed (7)</b> — junctioned into both harnesses</summary>
 
 <br>
 
@@ -247,6 +247,7 @@ A blocking hook that cries wolf is one you learn to disable.
 | `pressure-test` | Test an approach against scalability, cost, efficiency |
 | `sidenote` | Park a thought without derailing the current task |
 | `dedupe-refactor` | Find duplicated logic, plan a consolidation, apply approved clusters |
+| `idea-to-push` | Take a change from a plain-words idea to a branch ready to push |
 
 </details>
 
