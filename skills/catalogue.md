@@ -16,7 +16,7 @@ Already in your skill list - invoke them normally.
 - **skill-catalogue** - Use when a task looks project- or domain-specific and no listed skill covers it - Android/Compose/Kotlin/KSP/Room/Gradle, Monarch, AntHill/antfarm/lore, AetherCore, gamecore, handball, load testing...
 - **skillify** - Turn something you just did into a reusable skill and register it in the resolver. Use when the user says "skillify this", "make that a skill", or after completing a non-trivial procedure worth rep...
 
-## On demand (catalogue tier, 133)
+## On demand (catalogue tier, 135)
 
 Project- and domain-specific. Not in your skill list. When one matches the task,
 read its path below and follow it as you would any skill.
@@ -25,7 +25,7 @@ read its path below and follow it as you would any skill.
   `C:/Users/alex.mollard/.omp/agent/managed-skills/adversarial-audit-disproof/SKILL.md`
 - **agent-core-instruction-edit** — Use when editing, trimming or de-duplicating Alex's always-loaded agent rules in ~/agent-core (core/*.md, adapters), or syncing configs/ after plugin or role changes.
   `C:/Users/alex.mollard/.omp/agent/managed-skills/agent-core-instruction-edit/SKILL.md`
-- **alexmo-git-identity** — Use when committing, pushing, configuring git identity, or rewriting history in any AlexMollard repo — carries the canonical personal identity, the old addresses to map away, and the fresh-repo mig...
+- **alexmo-git-identity** — Use ONLY when committing, pushing, configuring git identity, or rewriting history in personal AlexMollard GitHub repos (github.com/AlexMollard/*), NEVER in work or Big Ant repos; carries the person...
   `C:/Users/alex.mollard/.omp/agent/managed-skills/alexmo-git-identity/SKILL.md`
 - **android-action-idempotence-verify** — Prove an Android/Compose action that mints or spends (complete session, claim reward, collect currency, roll gacha, submit payment) cannot double-pay or crash when tapped twice — covers the invaria...
   `C:/Users/alex.mollard/.omp/agent/managed-skills/android-action-idempotence-verify/SKILL.md`
@@ -95,6 +95,8 @@ read its path below and follow it as you would any skill.
   `C:/Users/alex.mollard/.omp/agent/managed-skills/anthill-dev-bed-title-coherence/SKILL.md`
 - **anthill-k8s-deploy-verify** — Validate AntHill's k8s/ manifests, the Gitea deploy workflow, and tools/publish-server.ps1 locally without a cluster — kubeconform schema checks, docker runtime smoke of the SDK container image, Po...
   `C:/Users/alex.mollard/.omp/agent/managed-skills/anthill-k8s-deploy-verify/SKILL.md`
+- **anthill-live-crawler-oom-recovery** — Verify a live AntHill crawler that appears stuck or restart-looping; use for Kubernetes OOM diagnosis and approved partial recovery, not offline manifest validation.
+  `C:/Users/alex.mollard/.omp/agent/managed-skills/anthill-live-crawler-oom-recovery/SKILL.md`
 - **anthill-release-notes-repair** — Use when asked to rename or fix a published AntHill release, or when its "What changed" entry or forge page shows no title, the version as its title, "Nothing was recorded", or no release at all.
   `C:/Users/alex.mollard/.omp/agent/managed-skills/anthill-release-notes-repair/SKILL.md`
 - **anthill-release-tagging** — Use when pushing AntHill work to main, or when asked to tag it, cut a release, or ship the client to the studio's beta machines. Also use before creating or pushing any v* tag in the AntHill reposi...
@@ -243,6 +245,8 @@ read its path below and follow it as you would any skill.
   `C:/Users/alex.mollard/.omp/agent/managed-skills/shared-memory-delivery-receipts/SKILL.md`
 - **sn-dbs-distribution-probe** — Prove whether an executable actually distributes across the SN-DBS build farm (and where it ran) before designing around it — use when asked to run work fleet-wide via SN-DBS, or when a job silentl...
   `C:/Users/alex.mollard/.omp/agent/managed-skills/sn-dbs-distribution-probe/SKILL.md`
+- **split-rebased-squash-exact-tree** — Use when reconstructing original commit boundaries from a conflict-resolved squash while preserving the exact final Git tree.
+  `C:/Users/alex.mollard/.omp/agent/managed-skills/split-rebased-squash-exact-tree/SKILL.md`
 - **stated-product-rule-code-audit** — Audit a project's stated product rules (decision memory, spec docs, CLAUDE/AGENTS notes) against the code that implements them, with file-and-line citations per rule — and escalate economy- or iden...
   `C:/Users/alex.mollard/.omp/agent/managed-skills/stated-product-rule-code-audit/SKILL.md`
 - **static-file-wiki-layout-verify** — Verify and fix layout, readability and syntax highlighting in a build-free static docs site opened over file:// (like D:/AntHill/wiki) — the stale-stylesheet trap that makes a correct CSS edit look...
