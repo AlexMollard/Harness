@@ -1,26 +1,20 @@
-# Picks 2026-12-04 by quality per dollar (Artificial Analysis cost/task, Terminal-Bench 4.1,
-# WebDev Arena). Copilot bills tokens, so verbose models cost more than their price suggests.
-# MAI Code 2 / 2 Flash (Copilot-only, promo price to 2027-05-17) take the high-volume agentic
-# roles and default: ~1/4 of gpt-6.2-sol's token price at comparable scores (mostly
-# Microsoft-reported; output length per task not yet measured independently).
-# Side jobs run on the free local Qwen (GPUStack); memory stays on-prem that way too.
+# Picks by quality per dollar. Copilot handles the normal route; OpenCode Go handles overflow.
+# Local Qwen stays on privacy-sensitive and lightweight background roles.
 modelRoles:
   default: github-copilot/mai-code-2:medium
-  task: github-copilot/mai-code-2:medium
-  # Heavy roles run on the Anthropic subscription login, not metered Copilot tokens
-  plan: anthropic/claude-opus-5-5:high
-  slow: anthropic/claude-opus-5-5:high
-  SeriousBuisness: anthropic/claude-fable-5-2:high
-  designer: anthropic/claude-opus-5-5:medium
-  advisor: anthropic/claude-opus-5-5:medium
+  task: opencode-go/glm-5.3:high
+  plan: opencode-go/glm-5.3:high
+  slow: opencode-go/kimi-k3.1-pro:high
+  serious: github-copilot/gpt-6.2-astra:max
+  designer: opencode-go/qwen3.8-flash:xhigh
+  advisor: github-copilot/gpt-6.2-astra:medium
   vision: github-copilot/gpt-6.2-sol:medium
   smol: github-copilot/mai-code-2-flash:low
-  # web picks the search engine (web/<engine>), not a chat model
   web: web/exa
-  tiny: gpustack/qwen3.8-flash-next:low
-  commit: gpustack/qwen3.8-flash-next:low
-  memory: gpustack/qwen3.8-flash-next:low
-  judge: gpustack/qwen3.8-flash-next:low
+  tiny: gpustack/qwen4-35b-a3b:off
+  commit: gpustack/qwen4-35b-a3b:off
+  memory: gpustack/qwen4-35b-a3b:off
+  judge: gpustack/qwen4-35b-a3b:low
 disabledExtensions:
   - extension-module:jev-router
 symbolPreset: nerd
@@ -32,10 +26,10 @@ setupVersion: 3
 enabledModels:
   - github-copilot/*
   - gpustack/*
-  - anthropic/*
+  - opencode-go/*
 disabledProviders:
+  - anthropic
   - google
-  - openai-codex
   - opencode-zen
   - openrouter
   - zai
@@ -47,7 +41,7 @@ memory:
   backend: "off"
 autolearn:
   enabled: true
-  autoContinue: true
+  autoContinue: false
 read:
   renderMarkdown: true
   toolResultPreview: true
@@ -77,29 +71,37 @@ branchSummary:
   enabled: true
 defaultThinkingLevel: auto
 compaction:
-  thresholdTokens: 500000
+  thresholdTokens: 200000
 retry:
-  # Local-Qwen roles fall back to cheap Copilot models if GPUStack is down.
+  # Go is overflow; Copilot remains the normal route until it reaches a limit.
   fallbackChains:
     default:
-      - github-copilot/gpt-6.2-sol:medium
+      - opencode-go/glm-5.3:high
+      - opencode-go/hy4-flash:high
     task:
-      - github-copilot/gpt-6.2-sol:medium
-    # Anthropic roles fall back to Copilot when the subscription hits its usage limit
+      - github-copilot/mai-code-2:medium
+      - opencode-go/hy4-flash:high
     plan:
       - github-copilot/gpt-6.2-astra:high
+      - opencode-go/kimi-k3.1-pro:high
     slow:
       - github-copilot/gpt-6.2-astra:high
-    SeriousBuisness:
-      - github-copilot/gpt-6.2-astra:max
+      - opencode-go/glm-5.3:high
+    serious:
+      - opencode-go/glm-5.3:max
+      - opencode-go/kimi-k3.1-pro:max
     designer:
-      - github-copilot/claude-opus-5.5:medium
+      - github-copilot/gpt-6.2-sol:high
+      - opencode-go/glm-5.3:high
     advisor:
-      - github-copilot/claude-opus-5.5:medium
+      - opencode-go/glm-5.3:high
+      - github-copilot/mai-code-2:medium
     vision:
-      - gpustack/qwen3.8-flash-next:low
+      - opencode-go/qwen3.8-flash:xhigh
+      - opencode-go/glm-5.3-flash:high
     smol:
-      - gpustack/qwen3.8-flash-next:low
+      - opencode-go/hy4-flash:high
+      - gpustack/qwen4-35b-a3b:low
     web:
       - web/duckduckgo
     tiny:

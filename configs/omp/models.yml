@@ -8,10 +8,10 @@ providers:
       type: openai-models-list
       injectV1: false
     modelOverrides:
-      qwen3.8-flash-next:
-        name: Qwen3.8 Flash Next (GPUStack)
-        # server max_model_len, probed 2026-12-04
-        contextWindow: 131072
+      qwen4-35b-a3b:
+        name: Qwen4 35B-A3B (GPUStack)
+        # server max_model_len, set at deploy 2026-12-04 (6.61M KV tokens / 12 users)
+        contextWindow: 540672
         maxTokens: 32768
         reasoning: true
         input: [text, image]
@@ -24,11 +24,13 @@ providers:
           cacheWrite: 0
         thinking:
           mode: effort
-          efforts: [minimal, low, medium, high]
-          defaultLevel: low
+          # Qwen4 template levels: off/low/high/xhigh (model card)
+          efforts: [low, high, xhigh]
+          defaultLevel: high
           requiresEffort: false
         compat:
           thinkingFormat: qwen-chat-template
+          qwenTemplateReasoningEffort: true
           reasoningContentField: reasoning
 
 # Z.AI, direct - no local proxy. Only reached when a modelRole points at it,
