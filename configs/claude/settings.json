@@ -12,7 +12,15 @@
     "morning": "off",
     "pdf": "off",
     "pptx": "off",
-    "xlsx": "off"
+    "xlsx": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off"
   },
   "env": {
     "PONYTAIL_MAP": "0",
@@ -82,9 +90,9 @@
       "source": { "source": "github", "repo": "backnotprop/plannotator" }
     }
   },
-  "effortLevel": "high",
+  "effortLevel": "medium",
   "modelSettings": {
-    "claude-opus-5-5": { "effortLevel": "high" }
+    "claude-opus-5-5": { "effortLevel": "medium" }
   },
   "advisorModel": "opus",
   "autoUpdatesChannel": "latest",
