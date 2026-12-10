@@ -131,6 +131,16 @@ async function main() {
       add(byKind, `${kind} · ${m.model}`, u, c);
       if (kind === 'subagent') add(byAgent, `${typeof r.attributionAgent === 'string' ? r.attributionAgent : 'unknown'} · ${m.model}`, u, c);
       add(byEffort, String(r.effort ?? 'unset'), u, c);
+      // Advisor calls run as a separate iteration whose tokens are not in the top-level usage.
+      for (const it of us.iterations ?? []) {
+        if (it.type !== 'advisor_message') continue;
+        const ua = { input: it.input_tokens ?? 0, w5: it.cache_creation?.ephemeral_5m_input_tokens ?? 0, w1: it.cache_creation?.ephemeral_1h_input_tokens ?? 0, read: it.cache_read_input_tokens ?? 0, out: it.output_tokens ?? 0 };
+        const ca = cost(it.model, ua);
+        add(total, 'all', ua, ca);
+        add(byPeriod, periodKey(r.timestamp, o.by), ua, ca);
+        add(byModel, `${it.model} (advisor)`, ua, ca);
+        add(byKind, `advisor · ${kind} · ${it.model}`, ua, ca);
+      }
     }
   }
   console.log(`# Claude Code token usage, last ${o.days} days${o.project ? `, projects matching "${o.project}"` : ''}`);
