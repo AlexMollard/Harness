@@ -101,6 +101,7 @@ skills/
   global/        always-indexed skills
   managed/       108 omp autolearn skills
 configs/         this machine's config, secrets redacted
+tools/           helpers; token-usage.mjs reports Claude Code token and cache spend
 _restore/        every file verbatim as it was before unification
 ```
 
