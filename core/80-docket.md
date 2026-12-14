@@ -18,4 +18,11 @@ Docket refuses them anyway, but don't try.
 - **"What should I work on?" or "where is X at?"**: answer from `tasks` (already
   ranked) or `report`. Don't guess.
 
+- **Alex says something happened earlier** ("finished X on Monday", "I was on Y all last
+  week"): log it on that `day`, or set `done_day` when closing the task.
+- **Something logged is wrong**: find it with `activity`, then fix it with `log` `id`, or
+  delete it with `remove`.
+- **Gaps in past activity, or Alex asks to fill history**: run `backfill` with `since`.
+  It reads his own commits in work repos and never overwrites existing days.
+
 Per-session "worked on" activity is logged by a hook. Don't log that yourself.
