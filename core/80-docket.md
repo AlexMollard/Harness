@@ -15,6 +15,9 @@ Docket refuses them anyway, but don't try.
   `agent_why`. Ticket refs go in `ref`.
 - **Alex was pulled onto other work**: `log` kind `switch` with "from -> to" and
   `asked_by`.
+- **Alex mentions time Docket can't see** (meetings, Unreal or editor time, testing,
+  "2h in Unreal on Wednesday"): `log` kind `time` with his `hours`, the project, a short
+  `text` of what, and the `day`. Only hours he gives you; never estimate them.
 - **"What should I work on?" or "where is X at?"**: answer from `tasks` (already
   ranked) or `report`. Don't guess.
 
